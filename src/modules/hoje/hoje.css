@@ -1,0 +1,50 @@
+/* Dentro do arco */
+.hj-hi { font-size: var(--t-s); }
+.hj .arc h1 { font-size: clamp(1.5rem, 7vw, 1.75rem); margin: 2px 0 4px; } .hj-long { display: none; }
+.hj-next { width: 100%; font-size: var(--t-s); line-height: 1.35; text-align: center; }
+button.hj-next { display: flex; justify-content: center; align-items: center; gap: .3em; min-height: 44px; margin-block: -11px; white-space: nowrap; font-weight: 600; color: var(--sun); } .hj-next span:first-child { overflow: hidden; text-overflow: ellipsis; } .hj-next span + span { flex: none; } button.hj-next:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* Página */
+.hj-cols { padding-top: var(--s5); } .hj .section h2 { font-size: 1.3125rem; } .hj .section-head { margin-bottom: var(--s2); } .hj .section-head .btn-ghost { margin-inline-end: -14px; }
+.hj aside > * { margin-top: var(--s6); }
+.hj-line:first-child { margin-top: 0; } .hj .section-head .iconbtn { margin-inline-end: -11px; }
+/* Planejado */
+.hj-plan { display: flex; align-items: flex-start; gap: var(--s4); } .hj-plan strong { font: 700 2.75rem/1 var(--font-display); letter-spacing: -.03em; color: var(--brand-ink); } .hj-plan b { font-weight: 600; } .hj-plan p { font-size: var(--t-s); }
+.hj-band { position: relative; height: 14px; margin: 8px 0 4px; border-radius: 4px; background: var(--bg-sunk); } .hj-band i { position: absolute; inset-block: 0; min-width: 4px; background: var(--tone); border-radius: 3px; } .hj-band em { position: absolute; inset-block: -4px; width: 4px; margin-inline-start: -2px; border-radius: 4px; background: var(--ink); box-shadow: 0 0 0 2px var(--bg); }
+.hj-hours { display: flex; justify-content: space-between; font-size: var(--t-xs); color: var(--ink-3); }
+/* Linha do dia */
+.hj-rows > * + *, .hj-meals > * + * { border-top: 1px solid var(--line); }
+.hj-row { display: flex; align-items: center; gap: var(--s3); min-height: 60px; }
+.hj-time { flex: none; width: 44px; font-size: var(--t-s); font-weight: 600; color: var(--ink-2); }
+.hj-mark { flex: none; width: 28px; display: grid; place-items: center; align-self: stretch; }
+.hj-pill { width: 6px; height: calc(100% - 24px); min-height: 32px; border-radius: 6px; background: var(--tone); } .hj-icon { color: var(--tone-ink); }
+.hj-main { flex: 1; min-height: 60px; padding: 10px 0; } .hj-main > * { display: block; } .hj-main:hover .item-title { color: var(--brand-ink); }
+.hj .item-title { line-height: 1.3; } .hj .is-past .item-title, .hj .is-past .item-sub, .hj .is-past .hj-time, .hj .is-done .item-sub, .hj .is-done .hj-time { color: var(--ink-3); } .hj .is-past .hj-pill { opacity: .45; }
+.hj .is-live { background: var(--tone); border-radius: var(--r-m); border-color: transparent; margin-inline: -12px; padding-inline: 12px; } .is-live + .hj-row, .is-live + .hj-now { border-color: transparent; }
+.hj .is-live :is(.item-title, .item-sub, .hj-time) { color: var(--tone-on); } .hj .is-live .hj-pill { background: var(--tone-on); } .hj .is-live :focus-visible { outline-color: var(--tone-on); }
+.hj-now { display: flex; align-items: center; gap: var(--s3); min-height: 32px; border: 0 !important; } .hj-now + * { border: 0 !important; } .hj-now .hj-time { color: var(--ink); font-weight: 700; } .hj-now i { position: relative; flex: 1; height: 3px; margin-inline-start: 6px; background: var(--sun); border-radius: 3px; } .hj-now i::before { content: ''; position: absolute; left: 0; top: 50%; width: 16px; height: 16px; border-radius: 50%; translate: 0 -50%; background: var(--sun); }
+.hj-allday { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--s2); } .hj-allday .hj-row { background: var(--tone-soft); border-radius: var(--r-m); padding-inline: 12px; min-height: 48px; } .hj-allday .hj-main { min-height: 48px; padding: 6px 0; } .hj-allday :is(.item-title, .item-sub) { color: var(--tone-ink) !important; }
+.hj-sub { margin-top: var(--s4); font: 600 var(--t-s)/1.4 var(--font-body); letter-spacing: 0; color: var(--ink-2); }
+/* Dia vazio */
+.hj-open > p { color: var(--ink-2); max-width: 46ch; } .hj-open ul { margin: var(--s4) 0; border-radius: var(--r-l); overflow: hidden; } .hj-open li button { display: flex; align-items: center; gap: var(--s4); width: 100%; min-height: 72px; padding: 0 20px; background: var(--tone); color: var(--tone-on); } .hj-open li button:hover b { text-decoration: underline; text-underline-offset: 3px; } .hj-open li b { flex: 1; font: 650 var(--t-l)/1.2 var(--font-display); } .hj-open li :focus-visible, .hj-open li button:focus-visible { outline-color: var(--tone-on); outline-offset: -6px; }
+/* Hábitos */
+.hj-habits { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: var(--s4) 6px; } .hj-habits button { display: flex; flex-direction: column; align-items: center; width: 100%; text-align: center; border-radius: var(--r-m); }
+.hj-orb { position: relative; width: 60px; height: 60px; display: grid; place-items: center; border-radius: 50%; font-size: 1.5rem; transition: background .2s, transform .15s; } button:active .hj-orb { transform: scale(.93); }
+.hj-orb svg { position: absolute; inset: 0; rotate: -90deg; } .hj-orb circle { fill: none; stroke: var(--tone-soft); stroke-width: 6; } .hj-orb .on { stroke: var(--tone); transition: stroke-dasharray .3s var(--ease); }
+.is-ok .hj-orb { background: var(--sun); } .is-ok .hj-orb circle { stroke: var(--sun); }
+.hj-hname { margin-top: 6px; font-size: var(--t-xs); font-weight: 550; line-height: 1.25; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } .hj-hcount { font-size: var(--t-xs); line-height: 1.3; color: var(--ink-2); }
+/* Água */
+.hj-water { position: relative; display: flex; align-items: center; gap: 6px; padding: 14px 14px 26px 20px; border-radius: var(--r-l); background: var(--tone); color: var(--tone-on); } .hj-water-n { flex: 1; min-height: 48px; } .hj-water-n strong { display: block; font: 700 var(--t-2xl)/1 var(--font-display); letter-spacing: -.02em; } .hj-water-n span { font-size: var(--t-s); }
+.hj-water .iconbtn { color: inherit; } .hj-water .iconbtn:hover { background: none; } .hj-water-add { display: flex; align-items: center; gap: 6px; min-height: 46px; padding: 0 16px 0 12px; border-radius: var(--r-full); background: var(--tone-on); color: var(--tone); font-weight: 650; white-space: nowrap; } .hj-water-add:active { transform: scale(.96); } .hj-water :focus-visible { outline-color: var(--tone-on); }
+.hj-water i { position: absolute; inset: auto 20px 12px; height: 6px; border-radius: 6px; background: color-mix(in srgb, var(--tone-on) 22%, transparent); overflow: hidden; } .hj-water i b { display: block; height: 100%; border-radius: 6px; background: var(--tone-on); transition: width .4s var(--ease); }
+/* Humor */
+.hj-moods { display: flex; justify-content: space-between; } .hj-moods button { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-2); transition: background .15s, transform .15s; } .hj-moods button:hover { background: var(--bg-sunk); } .hj-moods button:active { transform: scale(.92); } .hj-moods [aria-pressed=true] { background: var(--sun) !important; color: var(--on-sun); }
+/* Chegando, mesa, meta */
+.hj-date { flex: none; width: 28px; text-align: center; font: 700 var(--t-l)/1 var(--font-display); color: var(--tone-ink); } .hj-cost { font-weight: 600; font-size: var(--t-s); } .hj .is-late { color: var(--danger); }
+.hj-meals > div { display: flex; gap: var(--s3); padding: 11px 0; } .hj-meals dt { flex: none; width: 64px; color: var(--ink-2); } .hj-meals dd { font-weight: 550; } .hj-meals dd span { font-weight: 400; }
+.hj-goal { display: block; width: 100%; } .hj-goal > * { display: block; } .hj-goal .bar { margin: 10px 0 8px; } .hj-goal:hover .item-title { color: var(--brand-ink); }
+@media (min-width: 600px) { .hj .arc h1 { font-size: 2.5rem; margin: 4px 0 8px; } .hj-short { display: none; } .hj-long { display: inline; } .hj-hi, .hj-next { font-size: var(--t-m); } }
+@media (min-width: 900px) {
+  .hj-cols { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr); gap: 0 64px; align-items: start; padding-top: 36px; }
+  .hj aside > :first-child { margin-top: 0; }
+  .hj-plan strong { font-size: 3.5rem; } .hj-plan { gap: var(--s5); }
+}

@@ -15,6 +15,8 @@ export interface Recurrence {
   /** 0=domingo … 6=sábado; só para weekly */
   byDay?: number[];
   until?: Day;
+  /** só em tarefas: dia que ancora a série (31 volta a ser 31 depois de fevereiro) */
+  start?: Day;
 }
 
 export interface CalEvent extends Base {

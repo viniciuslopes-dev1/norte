@@ -1,0 +1,54 @@
+.foco { --fs: var(--coral); --fi: var(--coral-on); min-height: 100dvh; }
+.foco.is-pausa { --fs: var(--ceu); --fi: var(--ceu-on); } .foco.is-longa { --fs: var(--folha); --fi: var(--folha-on); }
+/* à noite a tela cheia fica em tom fechado, para não ofuscar */
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { .foco { --fs: var(--coral-soft); --fi: var(--coral-ink); } .foco.is-pausa { --fs: var(--ceu-soft); --fi: var(--ceu-ink); } .foco.is-longa { --fs: var(--folha-soft); --fi: var(--folha-ink); } } }
+:root[data-theme=dark] { .foco { --fs: var(--coral-soft); --fi: var(--coral-ink); } .foco.is-pausa { --fs: var(--ceu-soft); --fi: var(--ceu-ink); } .foco.is-longa { --fs: var(--folha-soft); --fi: var(--folha-ink); } }
+.foco-stage { background: var(--fs); color: var(--fi); transition: background .5s, color .5s; display: flex; flex-direction: column; align-items: center; min-height: calc(100dvh - var(--tabbar) - var(--safe-b)); padding: calc(var(--safe-t) + 14px) 20px 18px; }
+.foco-stage :focus-visible { outline-color: var(--fi); }
+.foco-stage header { width: 100%; display: flex; align-items: center; justify-content: space-between; } .foco-stage h1 { font-size: var(--t-2xl); }
+.foco-stage .iconbtn { color: inherit; margin-inline-end: -8px; } .foco-stage .iconbtn:hover, .foco-side:hover, .foco-sounds button:hover { background: color-mix(in srgb, var(--fi) 12%, transparent); color: inherit; }
+.foco-presets { display: flex; gap: 4px; margin-top: 8px; align-self: stretch; }
+.foco-presets button { flex: 1; min-height: 44px; border-radius: var(--r-full); text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; } .foco-presets button[aria-pressed=true] { background: color-mix(in srgb, var(--fi) 16%, transparent); }
+.foco-sky { position: relative; width: 100%; max-width: 640px; margin-block: auto; padding-top: 14px; }
+.foco-arc { width: 100%; height: auto; overflow: visible; }
+.foco-path { fill: none; stroke: currentColor; opacity: .5; stroke-width: 2.5; stroke-dasharray: .1 9; stroke-linecap: round; } .foco-past { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; }
+.foco-halo { fill: var(--fs); transition: fill .5s; } .foco-sun { fill: var(--sun); } .foco-sun.is-paused { fill: var(--fs); stroke: var(--sun); stroke-width: 4; } .foco-ground { stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.foco-center { text-align: center; padding-block: 14px 10px; } .foco-center p { font-weight: 550; margin-top: 2px; }
+/* cada algarismo ocupa uma caixa fixa: o relógio não treme */
+.foco-time { font-family: var(--font-display); font-weight: 750; font-size: clamp(6rem, 33vw, 11rem); line-height: .95; letter-spacing: -.02em; display: flex; justify-content: center; } .foco-time span { width: .6em; text-align: center; } .foco-time .is-colon { width: .3em; } .foco-time.is-long { font-size: clamp(5rem, 26vw, 9rem); }
+.foco-task { display: flex; align-items: center; gap: 4px; width: 100%; max-width: 440px; min-height: 56px; border-radius: var(--r-m); padding: 0 6px; background: color-mix(in srgb, var(--fi) 11%, transparent); font-weight: 600; } .foco-task.is-empty { justify-content: center; gap: 10px; }
+.foco-task button.grow { min-height: 56px; display: flex; flex-direction: column; justify-content: center; } .foco-task .trunc { max-width: 100%; } .foco-task small { font-weight: 450; } .foco-task.is-done .trunc { text-decoration: line-through; }
+.foco-task .check span { border-color: currentColor; }
+.foco-controls { display: flex; gap: 8px; width: 100%; max-width: 440px; margin-top: 12px; }
+.foco-main { flex: 1.4; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; border-radius: var(--r-full); background: var(--fi); color: var(--fs); font-family: var(--font-display); font-weight: 650; font-size: 1.25rem; white-space: nowrap; transition: transform .15s; } .foco-main:active { transform: scale(.98); }
+.foco-side { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 60px; border-radius: var(--r-full); border: 2px solid var(--fi); font-weight: 600; white-space: nowrap; }
+.foco-stage footer { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 440px; margin-top: 12px; flex-wrap: wrap; }
+.foco-sounds { display: flex; align-items: center; } .foco-sounds button { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; } .foco-sounds button[aria-pressed=true] { background: var(--fi); color: var(--fs); }
+.foco-sounds input { width: 78px; height: 44px; margin-inline-start: 8px; accent-color: var(--fi); }
+.foco-round { display: flex; gap: 6px; min-height: 44px; align-items: center; padding: 0 4px; } .foco-round i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--fi); } .foco-round i.is-done { background: var(--sun); } .foco-round i.is-now { background: var(--fi); }
+@media (max-width: 420px) { .foco-main { font-size: 1.125rem; gap: 6px; } .foco-side { font-size: var(--t-s); gap: 6px; } }
+.foco-hint { display: none; }
+
+.foco-hist { --gutter: 20px; display: flex; flex-direction: column; gap: var(--s6); padding: var(--s6) var(--gutter) calc(var(--tabbar) + var(--safe-b) + 40px); } .foco-hist h3 { margin-bottom: var(--s2); }
+.foco-today { display: flex; align-items: baseline; gap: 10px; } .foco-today strong { font-size: 3rem; font-weight: 750; line-height: 1; } .foco-today span { font: 500 var(--t-m) var(--font-body); color: var(--ink-2); letter-spacing: 0; }
+.foco-week p { display: flex; flex-direction: column; }
+.foco-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; height: 178px; margin-top: var(--s3); }
+.foco-bars button { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-radius: var(--r-s); } .foco-bars span { font-size: .75rem; font-weight: 600; color: var(--ink-2); white-space: nowrap; margin-bottom: 4px; }
+.foco-bars i { width: 100%; max-width: 34px; min-height: 3px; flex-shrink: 1; border-radius: 6px 6px 0 0; background: var(--coral-soft); } .foco-bars em { font-style: normal; font-size: var(--t-xs); color: var(--ink-2); width: 100%; text-align: center; padding-top: 6px; border-top: 1.5px solid var(--line-strong); flex: none; height: 30px; }
+.foco-bars i[style*='height: 0%'] { visibility: hidden; } .foco-week .iconbtn:disabled { opacity: .35; }
+.foco-bars [aria-pressed=true] i { background: var(--coral); } .foco-bars [aria-pressed=true] em { color: var(--ink); font-weight: 700; } .foco-bars button:not(:disabled):hover i { background: var(--coral); }
+.foco-tasks li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 8px 0; } .foco-tasks i { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--coral); }
+.foco-log li { display: flex; align-items: center; gap: 12px; min-height: 52px; border-top: 1px solid var(--line); } .foco-log time { color: var(--ink-2); font-size: var(--t-s); }
+.foco-pick button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 50px; padding: 6px 4px; } .foco-pick li + li { border-top: 1px solid var(--line); } .foco-pick .is-on, .foco-pick .is-new { color: var(--brand-ink); font-weight: 600; } .foco-pick small { color: var(--ink-2); white-space: nowrap; } .foco-pick .is-late { color: var(--danger); }
+.foco-step { display: flex; align-items: center; min-height: 52px; font-weight: 550; } .foco-step output { width: 72px; text-align: center; font-family: var(--font-display); font-size: var(--t-l); font-weight: 650; }
+
+@media (min-width: 900px) {
+  .foco { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 29vw, 420px); }
+  .foco-stage { position: sticky; top: 0; height: 100dvh; min-height: 560px; padding: 24px 40px 22px; }
+  .foco-presets { width: 360px; align-self: center; margin-top: -40px; z-index: 1; }
+  .foco-sky { max-width: min(680px, calc((100dvh - 330px) * 1.75)); padding-top: 24px; }
+  .foco-time { font-size: clamp(5rem, min(12vw, 19dvh), 10rem); } .foco-time.is-long { font-size: clamp(4rem, min(10vw, 16dvh), 8.25rem); }
+  .foco-center { position: absolute; inset: auto 0 11%; padding: 0; } .foco-center p { font-size: var(--t-l); margin-top: 4px; }
+  .foco-stage footer { max-width: 620px; flex-wrap: nowrap; margin-top: 18px; } .foco-hint { display: block; font-size: var(--t-s); }
+  .foco-hist { --gutter: 32px; padding-block: 28px 48px; }
+}

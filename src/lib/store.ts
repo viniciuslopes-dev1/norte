@@ -145,6 +145,8 @@ export function markClean(sent: Row[]) {
   persist(ok);
 }
 export function markAllDirty() { const l = [...rows.values()].map((r) => ({ ...r, dirty: 1 as const })); for (const r of l) rows.set(key(r.c, r.id), r); persist(l); }
+/** Ao entrar numa conta, os ajustes que já existem nela valem mais que os deste aparelho. */
+export function yieldSettings() { const r = rows.get('settings/settings'); if (r) { const n = { ...r, updatedAt: 1, dirty: 1 as const }; rows.set('settings/settings', n); persist([n]); } }
 /** Linhas vindas do servidor: vence a mais recente. */
 export function mergeRemote(list: Omit<Row, 'dirty'>[]) {
   const win = list.filter((r) => COLLECTIONS.includes(r.c) && (rows.get(key(r.c, r.id))?.updatedAt ?? -1) < r.updatedAt).map((r) => ({ ...r, dirty: 0 as const }));

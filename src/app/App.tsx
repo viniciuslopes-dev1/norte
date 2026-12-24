@@ -33,7 +33,7 @@ export function App() {
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       const typing = (e.target as HTMLElement).closest?.('input,textarea,select,[contenteditable]');
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openQuick('search'); }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (!document.querySelector('dialog[open]')) openQuick('search'); }
       else if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && e.key === 'n' && !document.querySelector('dialog[open]')) { e.preventDefault(); openQuick('add'); }
     };
     const err = () => toast('Não consegui gravar neste aparelho. Verifique o espaço livre.');

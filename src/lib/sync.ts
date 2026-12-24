@@ -1,7 +1,7 @@
 /** Sincronização com o Supabase: envia o que está pendente, busca o que mudou desde a última revisão. */
 import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
 import { useSyncExternalStore } from 'react';
-import { dirtyRows, getMeta, markAllDirty, markClean, mergeRemote, onLocalWrite, setMeta, wipeLocal } from './store';
+import { dirtyRows, getMeta, markAllDirty, markClean, mergeRemote, onLocalWrite, setMeta, wipeLocal, yieldSettings } from './store';
 
 const URL_ = 'https://qilzvabibnfhjeidwgim.supabase.co';
 const KEY = 'sb_publishable_3Ww9im_wSZbJIm0eq2C4lA_GNnzNNtF'; // chave pública; quem protege os dados é o RLS
@@ -30,7 +30,7 @@ async function attach(user: User | null) {
   chan?.unsubscribe(); chan = null;
   set({ user, status: user ? 'sincronizando' : 'local', error: undefined });
   if (!user || !sb) return;
-  if ((await getMeta<string>('owner')) !== user.id) { await setMeta('owner', user.id); await setMeta('rev', 0); markAllDirty(); }
+  if ((await getMeta<string>('owner')) !== user.id) { await setMeta('owner', user.id); await setMeta('rev', 0); markAllDirty(); yieldSettings(); }
   chan = sb.channel('norte').on('postgres_changes', { event: '*', schema: 'public', table: 'norte_docs', filter: `user_id=eq.${user.id}` }, () => { clearTimeout(timer); timer = setTimeout(syncNow, 300); });
   chan.subscribe();
   syncNow();

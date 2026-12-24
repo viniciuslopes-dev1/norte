@@ -1,6 +1,6 @@
 /** Dados de exemplo (ids começam com 'demo-'), sempre relativos a hoje. */
 import { shiftDay, today } from './dates';
-import { clearAll, create, getAll, type NewDoc } from './store';
+import { create, getAll, update, type NewDoc } from './store';
 import { COLLECTIONS, type Collection } from './types';
 
 export function loadDemo() {
@@ -67,7 +67,7 @@ export function loadDemo() {
   add('recipes', 'r1', { name: 'Frango com legumes', tone: 'coral', ingredients: ['500 g de frango', '2 cenouras', '1 brócolis', 'Azeite', 'Alho'], steps: 'Corte tudo em cubos.\nTempere e leve ao forno por 40 minutos.', minutes: 55, servings: 4, tags: ['forno'] }); add('recipes', 'r2', { name: 'Panqueca de banana', tone: 'sol', ingredients: ['2 bananas', '2 ovos', 'Aveia', 'Canela'], steps: 'Amasse, misture e doure dos dois lados.', minutes: 15, servings: 2, tags: ['café da manhã'] }); add('recipes', 'r3', { name: 'Macarrão ao pesto', tone: 'folha', ingredients: ['400 g de macarrão', 'Manjericão', 'Castanha', 'Parmesão'], minutes: 25, servings: 3, tags: ['rápido'] });
   add('rewards', 'k1', { name: 'Noite de pizza', cost: 250, emoji: '🍕' }); add('rewards', 'k2', { name: 'Tarde de videogame', cost: 180, emoji: '🎮' });
   const meal = (n: number, slot: any, r?: string, text?: string) => create('meals', { id: `${d(n)}:${slot}`, day: d(n), slot, recipeId: r && `demo-${r}`, text }); meal(0, 'cafe', 'r2'); meal(0, 'jantar', 'r1'); meal(1, 'almoco', undefined, 'Sobras do frango'); meal(1, 'jantar', 'r3'); meal(2, 'almoco', undefined, 'Marmita'); meal(3, 'jantar', undefined, 'Pizza');
+  for (const [id, n] of [['g1', -60], ['g2', -90], ['g3', -100]] as const) update('goals', `demo-${id}`, { createdAt: ms(n) });
+  for (const id of ['m1', 'm2']) update('meds', `demo-${id}`, { createdAt: ms(-20) });
 }
 export const hasDemo = () => COLLECTIONS.some((c) => getAll(c).some((x: any) => x.id.startsWith('demo-')));
-/** Remove tudo que veio dos exemplos; só é oferecido quando a pessoa ainda está testando. */
-export function clearDemo() { const ids = new Set<string>(); for (const c of ['budgets', 'journal', 'health', 'meals'] as const) getAll(c).forEach((x) => ids.add(`${c}/${x.id}`)); clearAll((id, c) => id.startsWith('demo-') || ids.has(`${c}/${id}`)); }

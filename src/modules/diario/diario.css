@@ -1,0 +1,75 @@
+/* Do dia pesado ao radiante: o céu cinza vai abrindo até virar sol */
+.dia-m1 { --m: var(--pedra); --m-on: var(--pedra-on); }
+.dia-m2 { --m: color-mix(in oklab, var(--pedra) 40%, var(--ceu)); --m-on: var(--ceu-on); }
+.dia-m3 { --m: color-mix(in oklab, var(--ceu) 55%, var(--rail-ink)); --m-on: var(--ceu-on); }
+.dia-m4 { --m: color-mix(in oklab, var(--sun) 42%, var(--rail-ink)); --m-on: var(--on-sun); }
+.dia-m5 { --m: var(--sun); --m-on: var(--on-sun); }
+
+.dia-face { flex: none; } .dia-sun { fill: var(--sun); } .dia-eye { fill: var(--on-sun); } .dia-mouth { fill: none; stroke: var(--on-sun); stroke-width: 2.2; stroke-linecap: round; }
+.dia-rays { stroke: var(--sun); stroke-width: 3.4; stroke-linecap: round; }
+.dia-cloud { fill: color-mix(in oklab, var(--pedra) 42%, var(--rail-ink)); } .dia-cloud.is-rain { fill: color-mix(in oklab, var(--pedra) 80%, var(--rail-ink)); }
+.dia-rain { stroke: var(--ceu); stroke-width: 2.6; stroke-linecap: round; }
+
+.dia-side { margin-bottom: var(--s4); } .dia-side .seg { display: flex; }
+.dia-show-dia .dia-back, .dia-show-antes .dia-editor { display: none; }
+
+/* O céu do dia */
+.dia-sky { background: var(--m, var(--brand-soft)); color: var(--m-on, var(--ink)); border-radius: var(--r-l); padding: 10px 8px 16px; transition: background .45s var(--ease); }
+.dia-nav { display: flex; align-items: center; text-align: center; } .dia-nav > div { flex: 1; } .dia-nav p { font-size: var(--t-s); font-weight: 550; } .dia-nav h2 { font-size: 1.3125rem; }
+.dia-sky .iconbtn { color: inherit; } .dia-sky .iconbtn:hover:not(:disabled) { background: color-mix(in srgb, currentColor 12%, transparent); } .dia-sky .iconbtn:disabled { opacity: .3; } .dia-sky :focus-visible { outline-color: currentColor; }
+.dia-moods { display: flex; justify-content: center; margin-top: 14px; }
+.dia-moods button { flex: 1; max-width: 104px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: var(--t-xs); font-weight: 550; }
+.dia-moods span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: color-mix(in srgb, var(--rail-ink) 55%, transparent); transition: background .2s, transform .25s var(--ease); }
+.dia-moods svg { width: 42px; height: 42px; }
+.dia-moods button[aria-pressed=true] { font-weight: 700; } .dia-moods button[aria-pressed=true] span { background: var(--rail-ink); transform: scale(1.14); }
+.dia-moods button:active span { transform: scale(.94); }
+
+.dia-prompt { padding: var(--s5) 0 var(--s4); border-bottom: 1px solid var(--line); }
+.dia-prompt p { font-family: var(--font-display); font-size: var(--t-l); font-weight: 550; line-height: 1.3; margin-bottom: var(--s3); max-width: 34em; }
+
+/* Página de escrever: cresce com o texto, sem rolagem própria */
+.dia-text { display: grid; margin-top: var(--s5); max-width: 66ch; font-size: 1.125rem; line-height: 1.7; }
+.dia-text::after, .dia-text textarea { grid-area: 1 / 1; font: inherit; padding: 0; border: 0; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 11em; }
+.dia-text::after { content: attr(data-v) '\200b'; visibility: hidden; }
+.dia-text textarea { background: none; resize: none; overflow: hidden; width: 100%; height: 100%; } .dia-text textarea:focus { outline: 0; } .dia-text textarea::placeholder { color: var(--ink-3); opacity: 1; }
+.dia-status { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: var(--t-xs); color: var(--ink-3); } .dia-status.is-warn { color: var(--danger); }
+
+.dia-extra { border-top: 1px solid var(--line); }
+.dia-extra input { flex: 1; width: 100%; min-height: 48px; border: 0; padding: 0; background: none; font-size: 1rem; } .dia-extra input:focus { outline: 0; } .dia-extra input::placeholder { color: var(--ink-3); opacity: 1; }
+.dia-high, .dia-grat label { display: flex; align-items: center; gap: var(--s3); } .dia-high { border-bottom: 1px solid var(--line); } .dia-high svg { color: var(--sol-ink); } .dia-high input { font-weight: 600; min-height: 56px; }
+.dia-high:focus-within, .dia-grat label:focus-within, .dia-tags:focus-within { box-shadow: 0 2px 0 var(--brand); }
+.dia-grat { border: 0; padding: 0; margin-top: var(--s5); } .dia-grat legend { font-family: var(--font-display); font-weight: 650; font-size: var(--t-l); padding: 0; margin-bottom: 4px; } .dia-grat b { width: 22px; text-align: center; font-family: var(--font-display); font-size: var(--t-l); color: var(--brand-ink); } .dia-grat label { border-bottom: 1px solid var(--line); }
+.dia-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin-top: var(--s4); border-bottom: 1px solid var(--line); } .dia-tags input { min-width: 150px; }
+.dia-tag { display: inline-flex; align-items: center; background: var(--brand-soft); color: var(--brand-ink); border-radius: var(--r-full); padding-inline-start: 14px; font-weight: 550; font-size: var(--t-s); margin-block: 4px; overflow-wrap: anywhere; } .dia-tag button { width: 38px; height: 38px; display: grid; place-items: center; flex: none; }
+.dia-hints { display: flex; flex-wrap: wrap; gap: 0 14px; width: 100%; } .dia-hints button { min-height: 44px; font-size: var(--t-s); color: var(--ink-2); font-weight: 550; } .dia-hints button:hover { color: var(--brand-ink); }
+
+/* Relembrar */
+.dia-cal { margin-top: var(--s5); } .dia-cal-head { display: flex; align-items: center; } .dia-cal-head h2 { flex: 1; text-align: center; font-size: var(--t-l); } .dia-cal-head .iconbtn:disabled { opacity: .3; }
+.dia-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 6px; } .dia-dow { text-align: center; font-size: var(--t-xs); color: var(--ink-3); }
+.dia-grid button { aspect-ratio: 1; max-height: 64px; width: 100%; border-radius: 30%; text-align: center; font-weight: 550; font-size: .9375rem; background: var(--m, transparent); color: var(--m-on, var(--ink-2)); position: relative; }
+.dia-grid button:disabled { color: var(--ink-3); opacity: .55; } .dia-grid button:hover:not(:disabled, [class*=dia-m]) { background: var(--bg-sunk); }
+.dia-grid .is-today { font-weight: 750; } .dia-grid .is-today:not([class*=dia-m]) { color: var(--brand-ink); } .dia-grid [aria-current=date] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4.5px var(--brand); }
+.dia-grid .has-text::after { content: ''; position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--brand); bottom: 14%; left: calc(50% - 2.5px); }
+.dia-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; margin-top: 12px; font-size: .75rem; color: var(--ink-2); } .dia-legend li { display: flex; align-items: center; gap: 5px; } .dia-legend i { width: 12px; height: 12px; border-radius: 4px; background: var(--m); }
+.dia-back .section h2 { font-size: var(--t-l); } .dia-back .section-head { margin-bottom: 4px; }
+.dia-entry { display: flex; gap: var(--s3); width: 100%; padding: 12px 0; align-items: flex-start; } .dia-entry > span:last-child { flex: 1; } .dia-entry b { display: block; font-size: var(--t-s); font-weight: 600; } .dia-entry:hover b { color: var(--brand-ink); }
+.dia-entry span > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--ink-2); overflow-wrap: anywhere; } .dia-noface { width: 36px; height: 36px; border-radius: 50%; background: var(--bg-sunk); flex: none; }
+.dia-entry mark { background: var(--sol-soft); color: var(--sol-ink); border-radius: 3px; }
+.dia-results { margin-top: var(--s5); } .dia-results h2 { font-size: var(--t-l); margin-bottom: 4px; }
+.dia-chart { width: 100%; max-width: 520px; height: auto; margin-top: 8px; } .dia-chart text { font-size: 11px; fill: var(--ink-3); } .dia-rule { stroke: var(--line); } .dia-line { fill: none; stroke: var(--line-strong); stroke-width: 1.5; stroke-linejoin: round; }
+.dia-pt { cursor: pointer; } .dia-pt rect { fill: transparent; } .dia-pt circle { fill: var(--m); stroke: var(--ink-2); stroke-width: 1.2; } .dia-pt:hover circle { stroke: var(--ink); stroke-width: 2.4; }
+.dia-with { padding: 12px 0; } .dia-with h3 { font-family: var(--font-body); font-size: var(--t-m); font-weight: 600; letter-spacing: 0; } .dia-with p { font-size: var(--t-s); }
+.dia-track { position: relative; height: 4px; border-radius: 4px; background: var(--line); margin: 14px 8px 12px; } .dia-track i { position: absolute; width: 16px; height: 16px; border-radius: 50%; top: -6px; margin-left: -8px; background: var(--brand); } .dia-track .is-off { background: var(--bg); border: 3px solid var(--line-strong); }
+.dia-note { font-size: var(--t-xs); color: var(--ink-2); margin-top: var(--s2); }
+
+/* Tranca */
+.dia-lock { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--s4); max-width: 380px; padding-top: 12vh; } .dia-lock > svg { width: 168px; } .dia-lock form { width: 100%; display: flex; flex-direction: column; gap: var(--s4); text-align: start; } .dia-lock input { text-align: center; letter-spacing: .3em; font-size: 1.25rem; }
+.dia-lock-arc { fill: none; stroke: var(--line-strong); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1 9; } .dia-lock-arc.is-solid { stroke: var(--brand); stroke-width: 5; stroke-dasharray: none; } .dia-lock-line { stroke: var(--brand); stroke-width: 4; stroke-linecap: round; }
+.dia-lock-reset { font-size: var(--t-s); color: var(--ink-2); } .dia-lock-reset .btn { margin-top: var(--s2); }
+
+@media (min-width: 900px) {
+  .dia-side { display: none; } .dia-show-dia .dia-back, .dia-show-antes .dia-editor { display: block; }
+  .dia-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, 340px); gap: 56px; align-items: start; }
+  .dia-sky { padding: 18px 16px 24px; } .dia-nav h2 { font-size: 1.75rem; } .dia-moods { margin-top: 20px; gap: 8px; } .dia-moods span { width: 72px; height: 72px; } .dia-moods svg { width: 54px; height: 54px; } .dia-moods button { font-size: var(--t-s); gap: 8px; }
+}
+@media (min-width: 900px) and (max-width: 1080px) { .dia-cols { gap: 32px; } }

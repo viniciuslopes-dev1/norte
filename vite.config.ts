@@ -9,6 +9,7 @@ export default defineConfig(({ mode }) => {
   const preview = mode === 'preview';
   return {
     base: './',
+    server: { hmr: !process.env.NO_HMR },
     resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
     define: { __PREVIEW__: JSON.stringify(preview) },
     build: { outDir: preview ? 'dist-preview' : 'dist', chunkSizeWarningLimit: 900 },
@@ -19,7 +20,7 @@ export default defineConfig(({ mode }) => {
         : VitePWA({
             registerType: 'autoUpdate',
             includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
-            workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'], navigateFallback: 'index.html' },
+            workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'], navigateFallback: 'index.html', importScripts: ['sw-avisos.js'] },
             manifest: {
               id: './', name: 'Norte', short_name: 'Norte', lang: 'pt-BR',
               description: 'Agenda, tarefas, notas, hábitos e finanças num lugar só.',

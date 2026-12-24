@@ -1,5 +1,6 @@
 import { createElement, useEffect, useId, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import { createRoot } from 'react-dom/client';
+import { createPortal } from 'react-dom';
 import { MoreHorizontal, Search, X, type LucideIcon } from 'lucide-react';
 import { TONES, type Tone } from '@/lib/types';
 import './ui.css';
@@ -85,7 +86,7 @@ export function Sheet({ open, onClose, title, children, footer, large, onSubmit 
 }
 function SheetInner({ onClose, title, children, footer, large, onSubmit }: { onClose: () => void; title: ReactNode; children: ReactNode; footer?: ReactNode; large?: boolean; onSubmit?: () => void }) {
   const ref = useRef<HTMLDialogElement>(null); const id = useId(); const down = useRef(false);
-  useEffect(() => { const d = ref.current!; if (!d.open) d.showModal(); const o = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden'; return () => { document.documentElement.style.overflow = o; if (d.open) d.close(); }; }, []);
+  useEffect(() => { const d = ref.current!; if (!d.open) d.showModal(); placeToasts(); const o = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden'; return () => { document.documentElement.style.overflow = o; if (d.open) d.close(); placeToasts(d); }; }, []);
   const inner = <><div className="sheet-head"><h2 id={id}>{title}</h2><IconButton icon={X} label="Fechar" onClick={onClose} /></div><div className="sheet-body">{children}</div>{footer && <div className="sheet-foot">{footer}</div>}</>;
   return <dialog ref={ref} className={cx('sheet', large && 'sheet-l')} aria-labelledby={id} onCancel={(e) => { if (e.target === e.currentTarget) { e.preventDefault(); onClose(); } }} onPointerDown={(e) => { down.current = e.target === e.currentTarget; }} onClick={(e) => { if (e.target === e.currentTarget && down.current) onClose(); }}>
     {onSubmit ? <form style={{ display: 'contents' }} onSubmit={(e) => { e.preventDefault(); e.stopPropagation(); onSubmit(); }}>{inner}</form> : inner}
@@ -106,11 +107,16 @@ let toasts: ToastT[] = []; const tl = new Set<() => void>(); let tid = 0;
 const drop = (id: number) => { toasts = toasts.filter((t) => t.id !== id); tl.forEach((f) => f()); };
 /** toast('Tarefa excluída', { label: 'Desfazer', run: undo }) */
 export function toast(text: string, action?: ToastT['action']) { const id = ++tid; toasts = [...toasts.slice(-2), { id, text, action }]; tl.forEach((f) => f()); setTimeout(() => drop(id), action ? 7000 : 3500); }
+// Com um <dialog> modal aberto, tudo fora dele fica inerte: os avisos moram dentro do dialog de cima.
+const toastHost = document.createElement('div'); toastHost.popover = 'manual'; toastHost.className = 'toasts'; toastHost.setAttribute('role', 'status');
+function placeToasts(closing?: HTMLElement) {
+  const home = [...document.querySelectorAll<HTMLElement>('dialog[open]')].filter((d) => d !== closing).at(-1) ?? document.body;
+  try { if (toastHost.parentElement !== home) home.appendChild(toastHost); if (toastHost.matches(':popover-open')) toastHost.hidePopover(); if (toasts.length) toastHost.showPopover(); } catch { /* sem suporte a popover */ }
+}
 export function Toaster() {
-  const list = useSyncExternalStore((f) => { tl.add(f); return () => { tl.delete(f); }; }, () => toasts); const ref = useRef<HTMLDivElement>(null);
-  // popover coloca os avisos acima de um <dialog> aberto
-  useEffect(() => { const el = ref.current; if (!el?.showPopover) return; try { if (el.matches(':popover-open')) el.hidePopover(); if (list.length) el.showPopover(); } catch { /* sem suporte */ } }, [list]);
-  return <div ref={ref} popover="manual" className="toasts" role="status" aria-live="polite">{list.map((t) => <div key={t.id} className="toast">{t.text}{t.action ? <button type="button" onClick={() => { t.action!.run(); drop(t.id); }}>{t.action.label}</button> : <span style={{ width: 10 }} />}</div>)}</div>;
+  const list = useSyncExternalStore((f) => { tl.add(f); return () => { tl.delete(f); }; }, () => toasts);
+  useEffect(() => placeToasts(), [list]);
+  return createPortal(<>{list.map((t) => <div key={t.id} className="toast">{t.text}{t.action ? <button type="button" onClick={() => { t.action!.run(); drop(t.id); }}>{t.action.label}</button> : <span style={{ width: 10 }} />}</div>)}</>, toastHost);
 }
 
 /** Pergunta antes de algo irreversível. Para excluir um item comum, prefira remove() + toast com Desfazer. */

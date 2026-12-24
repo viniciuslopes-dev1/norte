@@ -46,7 +46,7 @@ export function dayItems(s: Sources, from: Day, to: Day): DayItem[] {
       const [y, mo] = m.split('-').map(Number); m = mo === 12 ? `${y + 1}-01` : `${y}-${String(mo + 1).padStart(2, '0')}`;
     }
   }
-  for (const d of s.docs) if (inside(d.expires)) out.push({ key: `d/${d.id}`, kind: 'documento', day: d.expires, title: `Vence: ${d.name}`, tone: 'coral', refId: d.id, route: 'casa' });
+  for (const d of s.docs) if (inside(d.expires)) out.push({ key: `d/${d.id}`, kind: 'documento', day: d.expires, title: `Vence: ${d.name}`, tone: 'coral', refId: d.id, route: 'casa/documentos' });
   for (const h of s.homeTasks) { const d = homeDue(h); if (inside(d)) out.push({ key: `h/${h.id}`, kind: 'casa', day: d, title: h.name, tone: 'ceu', detail: h.room, refId: h.id, route: 'casa' }); }
   return out.sort((a, b) => a.day.localeCompare(b.day) || (a.time ?? '').localeCompare(b.time ?? '') || a.title.localeCompare(b.title));
 }

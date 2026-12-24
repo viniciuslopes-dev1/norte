@@ -1,0 +1,82 @@
+.sau-nav { display: flex; align-items: center; gap: var(--s1); margin: calc(-1 * var(--s3)) 0 var(--s4) -10px; }
+.sau-nav .iconbtn:disabled { opacity: .3; }
+.sau-day { position: relative; display: flex; flex-direction: column; min-height: 44px; justify-content: center; padding: 0 var(--s2); border-radius: var(--r-s); line-height: 1.25; }
+.sau-day:hover { background: var(--bg-sunk); }
+.sau-day b { font-family: var(--font-display); font-size: var(--t-l); font-weight: 650; } .sau-day span { font-size: var(--t-s); color: var(--ink-2); }
+.sau-day input { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.sau-back { margin-inline-start: auto; }
+.sau-quiet { padding: var(--s2) 0; }
+.sau-wide { display: none; }
+.sau-title { margin-inline-start: -10px; }
+.sau .page-actions, .sau-top .section-head .btn { margin-inline-end: -14px; }
+
+/* Água: o elemento marcante. A tinta do texto troca na linha d'água. */
+.sau-jar { position: relative; height: 320px; background: var(--tone-soft); border-radius: var(--r-s) var(--r-s) 44px 44px; overflow: hidden; }
+.sau-layer { position: absolute; inset: 0; color: var(--tone-ink); }
+.sau-fill { background: var(--tone); color: var(--tone-on); transition: clip-path .7s var(--ease); }
+.sau-total { position: absolute; inset-inline-start: 24px; bottom: 26px; display: flex; flex-direction: column; font-weight: 550; }
+.sau-total strong { font: 700 4.25rem/1 var(--font-display); letter-spacing: -.03em; white-space: nowrap; margin-bottom: 4px; }
+.sau-mark { position: absolute; inset-inline-end: 0; translate: 0 50%; display: flex; align-items: center; gap: 8px; font-size: var(--t-xs); font-weight: 550; line-height: 1; }
+.sau-mark::after { content: ''; width: 16px; height: 2px; background: currentColor; }
+.sau-goal { position: absolute; inset-inline: 0; border-top: 2px dashed currentColor; font-size: var(--t-s); line-height: 1; } .sau-goal b { position: absolute; inset-inline-start: 24px; bottom: 8px; font-weight: 650; }
+.sau-sun { position: absolute; inset-inline-end: 24%; width: 84px; height: 84px; border-radius: 50%; background: var(--sun); translate: 0 100%; opacity: 0; transition: translate .8s .25s var(--ease), bottom .7s var(--ease), opacity .1s; }
+.sau-sun[data-on=true] { translate: 0 42%; opacity: 1; }
+.sau-pours { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); margin-top: var(--s3); }
+.sau-pour { min-height: 56px; border-radius: var(--r-m); background: var(--tone-soft); color: var(--tone-ink); text-align: center; font-weight: 550; transition: transform .15s; } .sau-pour b { font: 650 var(--t-l) var(--font-display); }
+.sau-pour:active { transform: scale(.96); } .sau-pour:hover { background: var(--tone); color: var(--tone-on); }
+.sau-water-more { margin: var(--s1) -10px 0; }
+.sau-water-more .btn { padding-inline: 10px; }
+
+.sau-top > div { margin-top: var(--s6); }
+.sau-doses > li { display: flex; gap: var(--s3); } .sau-doses > li + li { border-top: 1px solid var(--line); }
+.sau-time { font: 650 var(--t-m) var(--font-display); width: 48px; padding-top: 17px; flex: none; }
+.sau-taken .item-title { color: var(--ink-2); font-weight: 450; }
+.sau-doses .check { margin-inline-end: -10px; }
+
+.sau-line { display: grid; grid-template-columns: 1fr auto; column-gap: var(--s3); row-gap: 2px; align-items: center; padding: var(--s3) 0; border-top: 1px solid var(--line); }
+.sau-body > .sau-line:first-child { border-top: 0; padding-top: 0; }
+.sau-line h3 { display: flex; align-items: center; gap: 8px; font: 600 var(--t-s) var(--font-body); letter-spacing: 0; color: var(--ink-2); } .sau-line h3 svg { color: var(--tone-ink); }
+.sau-line-val { grid-column: 1; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; } .sau-line-val strong { font: 650 1.75rem/1.2 var(--font-display); }
+.sau-line-act { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 6px; }
+.sau-line-act .btn { padding-inline: 12px; }
+.sau-line .bar { grid-column: 1 / -1; margin-top: 6px; background: var(--tone-soft); }
+.sau-note { white-space: pre-line; overflow-wrap: anywhere; }
+.sau-sleep-sum { background: var(--tone-soft); color: var(--tone-ink); border-radius: var(--r-m); padding: var(--s3) var(--s4); } .sau-sleep-sum strong { font: 650 var(--t-xl) var(--font-display); }
+.sau-times { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--s2); }
+.sau-step { display: flex; align-items: center; min-height: 56px; } .sau-step > span { flex: 1; font-weight: 550; } .sau-step strong { min-width: 84px; text-align: center; font: 650 var(--t-l) var(--font-display); } .sau-step .iconbtn { background: var(--bg-sunk); }
+
+/* Remédios */
+.sau-meds { display: grid; gap: var(--s6); }
+.sau-med { display: grid; grid-template-columns: 1fr auto; gap: var(--s3); align-items: start; padding: var(--s4) 0; }
+.items > .sau-med:first-child { padding-top: 0; }
+.sau-week { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; } .sau-week ol { display: flex; gap: 6px; }
+.sau-week li { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: var(--t-xs); color: var(--ink-2); }
+.sau-week i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 650 var(--t-xs) var(--font-body); border: 2px solid var(--line-strong); }
+.sau-week [data-state=full] i { background: var(--sun); border-color: var(--sun); color: var(--on-sun); } .sau-week [data-state=part] i { background: var(--sol-soft); border-color: var(--sun); color: var(--sol-ink); } .sau-week [data-state=none] i { border: 0; background: var(--bg-sunk); }
+.sau-week p { display: flex; flex-direction: column; line-height: 1.25; } .sau-week strong { font: 650 var(--t-l) var(--font-display); }
+.sau-over { margin-top: var(--s5); } .sau-over h3 { color: var(--ink-2); }
+
+/* Tendências */
+.sau-charts { display: grid; gap: var(--s6); }
+.sau-chart figcaption { margin-bottom: var(--s2); }
+.sau-plot { position: relative; touch-action: pan-y; } .sau-plot svg { overflow: visible; }
+.sau-plot text { font-size: 12px; fill: var(--ink-2); }
+.sau-grid { stroke: var(--line); } .sau-cursor { fill: var(--bg-sunk); }
+.sau-bar { fill: var(--tone); }
+.sau-ref { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.sau-trend { fill: none; stroke: var(--tone); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.sau-pt { fill: var(--bg); stroke: var(--tone); stroke-width: 2; }
+.sau-tip { position: absolute; bottom: calc(100% - 10px); translate: -50% 0; z-index: 3; pointer-events: none; display: flex; flex-direction: column; min-width: 110px; padding: 8px 12px; border-radius: var(--r-m); background: var(--bg-raised); box-shadow: var(--shadow-pop); font-size: var(--t-xs); color: var(--ink-2); white-space: nowrap; line-height: 1.35; } .sau-tip strong { font: 650 var(--t-m) var(--font-display); color: var(--ink); }
+.sau-nodata { height: 100%; display: grid; place-items: center; background: var(--bg-sunk); border-radius: var(--r-m); font-size: var(--t-s); }
+.sau-key { display: flex; gap: var(--s4); font-size: var(--t-xs); color: var(--ink-2); padding-inline-start: 46px; margin-top: 4px; } .sau-key span { display: inline-flex; align-items: center; gap: 6px; }
+.sau-key i { flex: none; } .k-ref { width: 16px; border-top: 1.5px dashed var(--ink-2); } .k-line { width: 16px; height: 2px; background: var(--tone); } .k-pt { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--tone); }
+.sau-swap { margin-top: var(--s4); margin-inline-start: -14px; }
+.sau-table { overflow-x: auto; } .sau-table table { width: 100%; border-collapse: collapse; font-size: var(--t-s); font-variant-numeric: tabular-nums; } .sau-table th, .sau-table td { text-align: start; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); white-space: nowrap; font-weight: 450; } .sau-table thead th, .sau-table tbody th { font-weight: 600; }
+
+@media (min-width: 900px) {
+  .sau-wide { display: inline; }
+  .sau-top { display: grid; grid-template-columns: minmax(320px, 5fr) 7fr; gap: var(--s7); align-items: start; } .sau-top > div { margin-top: 0; }
+  .sau-jar { height: 460px; } .sau-total strong { font-size: 5.5rem; } .sau-sun { width: 116px; height: 116px; }
+  .sau-charts { grid-template-columns: 1fr 1fr; gap: var(--s6) var(--s7); } .sau-trends { margin-top: var(--s7); }
+  .sau-meds { grid-template-columns: 1fr 1fr; gap: var(--s8); }
+}

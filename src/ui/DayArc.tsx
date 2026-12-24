@@ -13,7 +13,7 @@ export function DayArc({ items, onOpen, children }: { items: DayItem[]; onOpen: 
   const at = (x: number) => { const a = Math.PI * (1 - Math.max(0, Math.min(1, (x - FROM) / (TO - FROM)))); return { x: w / 2 + Math.cos(a) * rx, y: base - Math.sin(a) * ry }; };
   // itens com hora quase igual sobem um degrau para não se cobrirem
   const timed = items.filter((i) => i.time).slice(0, 14); let last = -9, level = 0;
-  const dots = timed.map((i) => { const t = hour(i.time!); level = t - last < (w < 600 ? 1.1 : .55) ? level + 1 : Math.abs(t - h) < (w < 600 ? 1 : .5) ? 1 : 0; last = t; const p = at(t); return { i, x: p.x, y: p.y + level * 26 }; });
+  const dots = timed.map((i) => { const t = hour(i.time!); level = t - last < (w < 600 ? 1.1 : .55) ? level + 1 : Math.abs(t - h) < (w < 600 ? 1 : .5) ? 1 : 0; last = t; const p = at(t); return { i, x: p.x, y: p.y + (level % 2) * 26 }; });
   const sun = at(h); const night = skyAt(h) === 'noite'; const path = `M${w / 2 - rx} ${base}A${rx} ${ry} 0 0 1 ${w / 2 + rx} ${base}`;
   return <div className={`arc sky-${skyAt(h)}`} ref={ref}>
     {w > 0 && <div className="arc-stage" style={{ height: H }}>
