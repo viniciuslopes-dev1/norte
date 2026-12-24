@@ -1,0 +1,1 @@
+import{N as e}from"./ui-BFcm3h0l.js";var t={name:`undo-2`,size:24,node:[[`path`,{d:`M9 14 4 9l5-5`,key:`102s5s`}],[`path`,{d:`M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11`,key:`1hiwst`}]]};t.node;var n=e(t);export{n as t};
