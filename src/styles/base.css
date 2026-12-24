@@ -1,0 +1,26 @@
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+body { background: var(--bg); color: var(--ink); font: 400 var(--t-m)/1.5 var(--font-body); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overflow-x: clip; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 650; line-height: 1.12; letter-spacing: -.01em; text-wrap: balance; }
+h1 { font-size: var(--t-2xl); } h2 { font-size: var(--t-xl); } h3 { font-size: var(--t-l); }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+button:disabled { cursor: not-allowed; }
+ul, ol { padding: 0; list-style: none; }
+a { color: var(--brand-ink); }
+img, svg { display: block; max-width: 100%; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+[hidden] { display: none !important; }
+::selection { background: var(--sun); color: var(--on-sun); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-2); } .small { font-size: var(--t-s); }
+.stack { display: flex; flex-direction: column; gap: var(--gap, var(--s4)); }
+.row { display: flex; align-items: center; gap: var(--gap, var(--s2)); }
+.wrap { flex-wrap: wrap; } .grow { flex: 1; } .end { margin-inline-start: auto; }
+.trunc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hscroll { display: flex; gap: var(--s2); overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+.hscroll::-webkit-scrollbar { display: none; } .hscroll > * { flex: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }

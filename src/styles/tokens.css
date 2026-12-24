@@ -1,0 +1,75 @@
+/* Norte: o céu de um dia inteiro. Anil é a cor-mãe; sol é o ponteiro. */
+:root {
+  color-scheme: light;
+  --font-display: 'Gabarito Variable', system-ui, sans-serif;
+  --font-body: 'Onest Variable', system-ui, sans-serif;
+
+  --bg: #ffffff; --bg-sunk: #eff2fb; --bg-raised: #ffffff;
+  --ink: #12173a; --ink-2: #4b5278; --ink-3: #6a7196; --line: #dde2f1; --line-strong: #858db1;
+  --brand: #2b3bd1; --brand-press: #1f2ca6; --on-brand: #ffffff; --brand-soft: #e4e8ff; --brand-ink: #2231b8;
+  --rail: #2b3bd1; --rail-ink: #ffffff; --rail-ink-2: #cdd4ff; --rail-active: #ffffff; --rail-active-ink: #1f2ca6;
+  --sun: #ffc42e; --on-sun: #2a1e00;
+  --danger: #c62b3d; --danger-soft: #ffe5e7; --ok: #1a7a52; --ok-soft: #dcf4e7;
+  --scrim: rgb(18 23 58 / .45);
+  --shadow-pop: 0 10px 34px rgb(18 23 58 / .18), 0 1px 3px rgb(18 23 58 / .12);
+
+  /* tons: cheio (marca), claro (fundo), tinta (texto sobre o claro ou sobre --bg), sobre (texto sobre o cheio) */
+  --anil: #2b3bd1; --anil-soft: #e4e8ff; --anil-ink: #2231b8; --anil-on: #fff;
+  --ceu: #2f9be0; --ceu-soft: #dcf0fd; --ceu-ink: #0f659c; --ceu-on: #04202f;
+  --folha: #26a269; --folha-soft: #dcf4e7; --folha-ink: #146b43; --folha-on: #03210f;
+  --sol: #ffc42e; --sol-soft: #fff1c9; --sol-ink: #7a5200; --sol-on: #2a1e00;
+  --coral: #ff6a55; --coral-soft: #ffe5e0; --coral-ink: #b02f1c; --coral-on: #330700;
+  --uva: #8257e6; --uva-soft: #ede6ff; --uva-ink: #5f35c2; --uva-on: #fff;
+  --rosa: #ec5fa0; --rosa-soft: #ffe3ef; --rosa-ink: #ab2465; --rosa-on: #33021a;
+  --pedra: #8088a8; --pedra-soft: #e9ecf5; --pedra-ink: #4b5278; --pedra-on: #0b0f25;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px;
+  --r-s: 8px; --r-m: 12px; --r-l: 20px; --r-full: 999px;
+  --t-xs: .8125rem; --t-s: .875rem; --t-m: 1rem; --t-l: 1.1875rem; --t-xl: 1.5rem; --t-2xl: 2rem; --t-3xl: clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --tabbar: 64px;
+  --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) {
+  color-scheme: dark;
+  --bg: #0e1230; --bg-sunk: #161b42; --bg-raised: #1b2150;
+  --ink: #eef0ff; --ink-2: #b4bbe2; --ink-3: #969ecb; --line: #2a3166; --line-strong: #6c75ac;
+  --brand: #8c9aff; --brand-press: #a9b4ff; --on-brand: #0b0f33; --brand-soft: #262f74; --brand-ink: #b3bdff;
+  --rail: #171d57; --rail-ink: #eef0ff; --rail-ink-2: #a9b3ee; --rail-active: #8c9aff; --rail-active-ink: #0b0f33;
+  --danger: #ff8a93; --danger-soft: #4a1d33; --ok: #6fdba6; --ok-soft: #143f3b;
+  --scrim: rgb(4 6 22 / .65); --shadow-pop: 0 12px 40px rgb(0 0 0 / .5), 0 0 0 1px #2f3775;
+  --anil: #8c9aff; --anil-soft: #262f74; --anil-ink: #b9c2ff; --anil-on: #0b0f33;
+  --ceu: #5cb9f2; --ceu-soft: #173a5e; --ceu-ink: #9ad6fb;
+  --folha: #4cc48b; --folha-soft: #16423f; --folha-ink: #8fe3b8;
+  --sol-soft: #453a2c; --sol-ink: #ffd975;
+  --coral: #ff8371; --coral-soft: #4a2540; --coral-ink: #ffb1a5;
+  --uva: #a585f7; --uva-soft: #352a70; --uva-ink: #cdbaff; --uva-on: #160a38;
+  --rosa: #f580b5; --rosa-soft: #46234f; --rosa-ink: #ffb0d2;
+  --pedra: #8d96bf; --pedra-soft: #262c57; --pedra-ink: #b4bbe2;
+} }
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #0e1230; --bg-sunk: #161b42; --bg-raised: #1b2150;
+  --ink: #eef0ff; --ink-2: #b4bbe2; --ink-3: #969ecb; --line: #2a3166; --line-strong: #6c75ac;
+  --brand: #8c9aff; --brand-press: #a9b4ff; --on-brand: #0b0f33; --brand-soft: #262f74; --brand-ink: #b3bdff;
+  --rail: #171d57; --rail-ink: #eef0ff; --rail-ink-2: #a9b3ee; --rail-active: #8c9aff; --rail-active-ink: #0b0f33;
+  --danger: #ff8a93; --danger-soft: #4a1d33; --ok: #6fdba6; --ok-soft: #143f3b;
+  --scrim: rgb(4 6 22 / .65); --shadow-pop: 0 12px 40px rgb(0 0 0 / .5), 0 0 0 1px #2f3775;
+  --anil: #8c9aff; --anil-soft: #262f74; --anil-ink: #b9c2ff; --anil-on: #0b0f33;
+  --ceu: #5cb9f2; --ceu-soft: #173a5e; --ceu-ink: #9ad6fb;
+  --folha: #4cc48b; --folha-soft: #16423f; --folha-ink: #8fe3b8;
+  --sol-soft: #453a2c; --sol-ink: #ffd975;
+  --coral: #ff8371; --coral-soft: #4a2540; --coral-ink: #ffb1a5;
+  --uva: #a585f7; --uva-soft: #352a70; --uva-ink: #cdbaff; --uva-on: #160a38;
+  --rosa: #f580b5; --rosa-soft: #46234f; --rosa-ink: #ffb0d2;
+  --pedra: #8d96bf; --pedra-soft: #262c57; --pedra-ink: #b4bbe2;
+}
+/* .tone-x expõe --tone, --tone-soft, --tone-ink, --tone-on */
+.tone-anil { --tone: var(--anil); --tone-soft: var(--anil-soft); --tone-ink: var(--anil-ink); --tone-on: var(--anil-on) }
+.tone-ceu { --tone: var(--ceu); --tone-soft: var(--ceu-soft); --tone-ink: var(--ceu-ink); --tone-on: var(--ceu-on) }
+.tone-folha { --tone: var(--folha); --tone-soft: var(--folha-soft); --tone-ink: var(--folha-ink); --tone-on: var(--folha-on) }
+.tone-sol { --tone: var(--sol); --tone-soft: var(--sol-soft); --tone-ink: var(--sol-ink); --tone-on: var(--sol-on) }
+.tone-coral { --tone: var(--coral); --tone-soft: var(--coral-soft); --tone-ink: var(--coral-ink); --tone-on: var(--coral-on) }
+.tone-uva { --tone: var(--uva); --tone-soft: var(--uva-soft); --tone-ink: var(--uva-ink); --tone-on: var(--uva-on) }
+.tone-rosa { --tone: var(--rosa); --tone-soft: var(--rosa-soft); --tone-ink: var(--rosa-ink); --tone-on: var(--rosa-on) }
+.tone-pedra { --tone: var(--pedra); --tone-soft: var(--pedra-soft); --tone-ink: var(--pedra-ink); --tone-on: var(--pedra-on) }
