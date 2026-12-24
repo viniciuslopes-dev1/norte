@@ -108,15 +108,17 @@ const drop = (id: number) => { toasts = toasts.filter((t) => t.id !== id); tl.fo
 /** toast('Tarefa excluída', { label: 'Desfazer', run: undo }) */
 export function toast(text: string, action?: ToastT['action']) { const id = ++tid; toasts = [...toasts.slice(-2), { id, text, action }]; tl.forEach((f) => f()); setTimeout(() => drop(id), action ? 7000 : 3500); }
 // Com um <dialog> modal aberto, tudo fora dele fica inerte: os avisos moram dentro do dialog de cima.
-const toastHost = document.createElement('div'); toastHost.popover = 'manual'; toastHost.className = 'toasts'; toastHost.setAttribute('role', 'status');
+let hostEl: HTMLElement | undefined;
+function getHost() { if (!hostEl) { hostEl = document.createElement('div'); hostEl.popover = 'manual'; hostEl.className = 'toasts'; hostEl.setAttribute('role', 'status'); } return hostEl; }
 function placeToasts(closing?: HTMLElement) {
+  const toastHost = getHost();
   const home = [...document.querySelectorAll<HTMLElement>('dialog[open]')].filter((d) => d !== closing).at(-1) ?? document.body;
   try { if (toastHost.parentElement !== home) home.appendChild(toastHost); if (toastHost.matches(':popover-open')) toastHost.hidePopover(); if (toasts.length) toastHost.showPopover(); } catch { /* sem suporte a popover */ }
 }
 export function Toaster() {
   const list = useSyncExternalStore((f) => { tl.add(f); return () => { tl.delete(f); }; }, () => toasts);
   useEffect(() => placeToasts(), [list]);
-  return createPortal(<>{list.map((t) => <div key={t.id} className="toast">{t.text}{t.action ? <button type="button" onClick={() => { t.action!.run(); drop(t.id); }}>{t.action.label}</button> : <span style={{ width: 10 }} />}</div>)}</>, toastHost);
+  return createPortal(<>{list.map((t) => <div key={t.id} className="toast">{t.text}{t.action ? <button type="button" onClick={() => { t.action!.run(); drop(t.id); }}>{t.action.label}</button> : <span style={{ width: 10 }} />}</div>)}</>, getHost());
 }
 
 /** Pergunta antes de algo irreversível. Para excluir um item comum, prefira remove() + toast com Desfazer. */

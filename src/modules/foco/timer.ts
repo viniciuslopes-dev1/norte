@@ -124,7 +124,7 @@ function announce(t: Timer, minutes: number) {
 }
 export const canNotify = () => 'Notification' in window && Notification.permission === 'granted' && (prefs.notify ?? getSettings().notifications);
 async function notify(title: string, body: string) {
-  const o = { body, tag: 'norte-foco', icon: './icon-192.png' };
+  const o = { body, tag: 'norte-foco', data: { route: 'foco' }, icon: './icon-192.png' };
   try { const reg = await navigator.serviceWorker?.getRegistration(); if (reg?.active) await reg.showNotification(title, o); else new Notification(title, o); } catch { /* aparelho não deixa */ }
 }
 

@@ -24,11 +24,12 @@ export default function QuickPanel({ mode, text, onClose }: { mode: 'add' | 'sea
       frozen.forEach((el) => el.removeAttribute('inert')); d.close(); back?.isConnected && back.focus?.({ preventScroll: true });
     };
   }, []);
+  // no documento: depois de tocar em "Desfazer" o foco sai da janela, e Esc ainda precisa fechar
+  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); onClose(); } }; document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k); }, [onClose]);
   const tab = (m: 'add' | 'search', label: string, I: typeof Plus) => <button type="button" aria-pressed={mode === m} className={cx(mode === m && 'is-on')} onClick={() => mode !== m && openQuick(m)}><I size={18} aria-hidden />{label}</button>;
   return <>
     <div className="cap-scrim" onClick={onClose} />
-    <dialog ref={ref} className="cap" aria-label={mode === 'add' ? 'Adicionar' : 'Buscar'} aria-modal="true" onCancel={(e) => { e.preventDefault(); onClose(); }} onClick={(e) => { if (e.target === e.currentTarget && e.currentTarget.matches(':modal')) onClose(); }}
-      onKeyDown={(e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); onClose(); } }}>
+    <dialog ref={ref} className="cap" aria-label={mode === 'add' ? 'Adicionar' : 'Buscar'} aria-modal="true" onCancel={(e) => { e.preventDefault(); onClose(); }} onClick={(e) => { if (e.target === e.currentTarget && e.currentTarget.matches(':modal')) onClose(); }}>
       <div className="cap-head"><div className="cap-tabs" role="group" aria-label="Modo">{tab('add', 'Adicionar', Plus)}{tab('search', 'Buscar', SearchIcon)}</div><IconButton icon={X} label="Fechar" onClick={onClose} /></div>
       {mode === 'add' ? <Add text={text} /> : <Search text={text} onClose={onClose} />}
     </dialog>
